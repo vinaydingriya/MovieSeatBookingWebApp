@@ -1,34 +1,58 @@
 import React, { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
-import { dummyDateTimeData, dummyShowsData } from '../assets/assets';
 import BlurCircle from '../components/BlurCircle';
 import { Heart, PlayCircleIcon, StarIcon } from 'lucide-react';
 import timeFormat from '../lib/timeFormat';
 import DateSelect from '../components/DateSelect';
 import Loading from '../components/Loading';
+import { useAppContext } from '../context/useAppContext';
+import toast from 'react-hot-toast';
 
 const MovieDetails = () => {
   const {id} = useParams();
   const [show, setShow] = useState(null)
 
-  const getShow = async()=>{
-    const show = dummyShowsData.find(show => show._id === id)
-    if(show) {
-        setShow({
-       movie: show,
-       dateTime: dummyDateTimeData
+  const { axios, getToken, user, fetchFavoriteMovies, favoriteMovies, image_base_url } = useAppContext();
+
+  const handleFavorite = async ()=>{
+    try {
+      if(!user) return toast.error("Please login to proceed");
+
+      const token = localStorage.getItem('token') || getToken()
+      if(!token) return toast.error('Please login to proceed')
+
+      const { data } = await axios.post('/api/user/update-favorite', { movieId: id }, {
+        headers: { Authorization: `Bearer ${token}` }
       })
+
+      if(data?.success){
+        await fetchFavoriteMovies()
+        toast.success(data.message)
+      } else {
+        toast.error(data?.message || 'Failed to update favorite')
+      }
+    } catch (error) {
+      console.error('handleFavorite error', error?.response || error)
+      toast.error(error?.response?.data?.message || error.message || 'Request failed')
     }
   }
 
   useEffect(()=>{
-    getShow()
-  },[id])
+    const fetchShow = async ()=>{
+      try {
+        const { data } = await axios.get(`/api/show/${id}`)
+        if (data.success) setShow(data)
+      } catch (error) {
+        console.log('Failed to fetch show:', error)
+      }
+    }
+    fetchShow()
+  }, [id, axios])
 
   return show ? (
     <div className='px-6 md:px-16 lg:px-40 pt-30 md:pt-50'>
       <div className='flex flex-col md:flex-row gap-8 max-w-6xl mx-auto'>
-        <img src={show.movie.poster_path} alt='' className='max-md:mx-auto rounded-xl h-104 max-w-70 object-cover'/>
+        <img src={image_base_url + show.movie.poster_path} alt='' className='max-md:mx-auto rounded-xl h-104 max-w-70 object-cover'/>
         <div>
           <BlurCircle top='-100px' left='-100px'/>
           <p className='text-[var(--color-primary)]'>ENGLISH</p>
@@ -50,8 +74,8 @@ const MovieDetails = () => {
               Watch Trailer
             </button>
             <a href='#dateSelect' className='px-10 py-3 text-sm bg-[var(--color-primary)] hover:bg-[var(--color-primary-dull)] transition rounded-md font-medium cursor-pointer active:scale-95'>Buy Tickets</a>
-            <button className='bg-gray-700 p-2.5 rounded-full transition cursor-pointer active:scale-95'>
-              <Heart className={`w-5 h-5`}/>
+            <button onClick={handleFavorite}  className='bg-gray-700 p-2.5 rounded-full transition cursor-pointer active:scale-95'>
+              <Heart className={`w-5 h-5 ${favoriteMovies.find(movie => (movie && (movie._id === id || movie === id))) ? 'fill-[var(--color-primary)] text-[var(--color-primary)]' : ""}`}/>
             </button>
           </div>
 

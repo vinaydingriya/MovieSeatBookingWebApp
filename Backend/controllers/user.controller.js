@@ -1,6 +1,8 @@
 import User from "../models/user.model.js";
 import extend from 'lodash/extend.js';
 import errorHandler from '../controllers/error.controller.js'
+import Booking from "../models/Booking.js";
+import Movie from '../models/Movie.js'
 
 
 const create =async (req, res, next) => {
@@ -87,4 +89,71 @@ const remove = async (req, res, next) => {
     }
 }
 
-export default { create, userById, list, read, update, remove}
+// Api controller function to get user bookings
+
+const getUserBookings = async (req, res)=> {
+
+    try {
+        const userId = req.auth && req.auth._id ? req.auth._id : null;
+        if (!userId) return res.status(401).json({ success: false, message: 'Unauthorized' })
+        const bookings = await Booking.find({user: userId}).populate({
+            path: "show",
+            populate: {path: "movie"}
+        }).sort({createdAt: -1 })
+        res.json({success: true, bookings})
+    } catch (error) {
+        console.error(error.message);
+        res.json({ success: false, message: error.message});
+    }
+}
+
+
+// API Controller function to add/remove favorite Movie in user data (toggle)
+const addFavorite = async (req, res)=> {
+    try {
+        const { movieId } = req.body;
+        const userId = req.auth && req.auth._id ? req.auth._id : null;
+        if (!userId) return res.status(401).json({ success: false, message: 'Unauthorized' })
+
+        const user = await User.findById(userId)
+        if (!user) return res.status(404).json({ success: false, message: 'User not found' })
+
+        const idx = user.favorites ? user.favorites.findIndex(f => f.toString() === movieId) : -1
+        let message = ''
+        if (idx >= 0) {
+            // remove favorite
+            user.favorites.splice(idx, 1)
+            message = 'Removed from favorites'
+        } else {
+            // add favorite
+            user.favorites = user.favorites || []
+            user.favorites.push(movieId)
+            message = 'Added to favorites'
+        }
+
+        await user.save()
+
+        res.json({ success: true, message, favorites: user.favorites })
+    } catch (error) {
+        console.error(error.message);
+        res.json({ success: false, message: error.message });
+    }
+}
+
+// API to get favorite movies for the authenticated user
+const getFavorites = async (req, res) => {
+    try {
+        const userId = req.auth && req.auth._id ? req.auth._id : null;
+        if (!userId) return res.status(401).json({ success: false, message: 'Unauthorized' })
+
+        const user = await User.findById(userId).populate('favorites')
+        if (!user) return res.status(404).json({ success: false, message: 'User not found' })
+
+        res.json({ success: true, movies: user.favorites || [] })
+    } catch (error) {
+        console.error(error.message)
+        res.json({ success: false, message: error.message })
+    }
+}
+
+export default { create, userById, list, read, update, remove, getUserBookings, addFavorite, getFavorites}

@@ -2,8 +2,6 @@ import config from './config/config.js'
 import mongoose from 'mongoose'
 import app from './express.js'
 import { connect } from 'http2'
-import template from '../template.js';
-// import devBundle from './devBundle.js';
 import path from 'path';
 const CURRENT_WORKING_DIR = process.cwd();
 
@@ -31,20 +29,11 @@ app.use((err, req, res, next) => {
 
 
 
-// if (process.env.NODE_ENV === 'development') {
-//   devBundle.compile(app);
-// }
-
-// app.use('/dist', express.static(path.join(CURRENT_WORKING_DIR, 'dist')));
-
-app.get('/', (req, res) => {
-  res.status(200).send(template());
-});
 
 app.listen(config.port, (err)=> {
     if (err) {
      console.log(err)
      }
-    console.info('Server started on port %s.', config.port)
+    console.info(`Server started at http://localhost:${config.port}`)
 
 })

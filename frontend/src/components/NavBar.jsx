@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { MenuIcon, SearchIcon, XIcon } from "lucide-react";
+import { useAppContext } from "../context/useAppContext";
 
 const NavBar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -9,6 +10,7 @@ const NavBar = () => {
   const [userName, setUserName] = useState("");
 
   const navigate = useNavigate();
+  const {favoriteMovies} = useAppContext();
   const dropdownRef = useRef(null);
 
   // Check login and get user name
@@ -61,11 +63,11 @@ const NavBar = () => {
           onClick={() => setIsOpen(!isOpen)}
         />
 
-        <Link onClick={() => setIsOpen(false)} to="/">Home</Link>
-        <Link onClick={() => setIsOpen(false)} to="/movies">Movies</Link>
-        <Link onClick={() => setIsOpen(false)} to="/">Theaters</Link>
-        <Link onClick={() => setIsOpen(false)} to="/">Releases</Link>
-        <Link onClick={() => setIsOpen(false)} to="/favorite">Favorites</Link>
+        <Link onClick={() => {scrollTo(0,0); setIsOpen(false)}} to="/">Home</Link>
+        <Link onClick={() => {scrollTo(0,0); setIsOpen(false)}} to="/movies">Movies</Link>
+        {/* <Link onClick={() => {scrollTo(0,0); setIsOpen(false)}} to="/">Theaters</Link> */}
+        <Link onClick={() => {scrollTo(0,0); setIsOpen(false)}} to="/">Releases</Link>
+        {favoriteMovies.length > 0 && <Link onClick={() => {scrollTo(0,0); setIsOpen(false)}} to="/favorite">Favorites</Link>}
       </div>
 
       {/* Right Side */}

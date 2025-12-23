@@ -1,13 +1,13 @@
 import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import axios from 'axios'
 import BlurCircle from '../components/BlurCircle'
+import { useAppContext } from '../context/useAppContext'
 
 const LoginPage = () => {
   const navigate = useNavigate()
+  const { loginUser, loading } = useAppContext()
   const [form, setForm] = useState({ email: '', password: '' })
   const [error, setError] = useState('')
-  const [loading, setLoading] = useState(false)
 
   // handle input changes
   const handleChange = (e) => {
@@ -18,24 +18,13 @@ const LoginPage = () => {
   const handleSubmit = async (e) => {
     e.preventDefault()
     setError('')
-    setLoading(true)
 
     try {
-      const res = await axios.post("http://localhost:5000/auth/signin", form, {
-  headers: { "Content-Type": "application/json" },
-})
-
-
-      // If signin is successful -> save token
-      localStorage.setItem('token', res.data.token)
-      localStorage.setItem("user", JSON.stringify(res.data.user));
-
-      // Redirect to dashboard or homepage
+      await loginUser(form.email, form.password)
+      // Redirect to homepage on successful login
       navigate('/')
     } catch (err) {
       setError(err.response?.data?.error || 'Login failed')
-    } finally {
-      setLoading(false)
     }
   }
 

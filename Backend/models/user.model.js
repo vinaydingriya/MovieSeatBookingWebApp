@@ -4,6 +4,8 @@ import crypto from 'crypto'
 const UserSchema = new mongoose.Schema({
     name: {type: String,trim: true, required: 'name is required'},
     email: {type: String, trim: true, unique: 'Email already exists', match: [/.+\@.+\..+/, 'Please fill a valid email address']},
+    // Movie._id is stored as a string (TMDB id), so store favorites as strings
+    favorites: [{ type: String, ref: 'Movie' }],
     created: { type: Date, default: Date.now},
     updated: Date,
     hashed_password: {

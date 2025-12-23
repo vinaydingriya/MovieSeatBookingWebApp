@@ -13,6 +13,12 @@ router.route('/api/users/:userId')
 
 router.param('userId', userCtrl.userById)
 
+// Favorites endpoints
+router.post('/api/user/update-favorite', authCtrl.requireSignin, userCtrl.addFavorite)
+router.get('/api/user/favorites', authCtrl.requireSignin, userCtrl.getFavorites)
+// User bookings
+router.get('/api/user/bookings', authCtrl.requireSignin, userCtrl.getUserBookings)
+
 export default router;
 
 

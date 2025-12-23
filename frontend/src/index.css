@@ -5,6 +5,10 @@
   --color-primary: #f84565;
   --color-primary-dull: #D63854;
 }
+
+/* change this to only primary 
+like bg-[var(--color-primary)]
+*/
 /* [var(--color-primary)] */
 
 .backdrop-filter {
@@ -26,4 +30,13 @@ body{
 
 .no-scrollbar{
   scrollbar-width: none;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+::-webkit-calendar-picker-indicator {
+  filter: invert(1);
 }
