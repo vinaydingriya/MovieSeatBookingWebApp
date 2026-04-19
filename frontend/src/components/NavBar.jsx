@@ -2,6 +2,8 @@ import React, { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { MenuIcon, SearchIcon, XIcon } from "lucide-react";
 import { useAppContext } from "../context/useAppContext";
+import useTranslation from "../hooks/useTranslation";
+import LanguageSelector from "./LanguageSelector";
 
 const NavBar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -12,6 +14,7 @@ const NavBar = () => {
   const navigate = useNavigate();
   const {favoriteMovies} = useAppContext();
   const dropdownRef = useRef(null);
+  const { t } = useTranslation();
 
   // Check login and get user name
   useEffect(() => {
@@ -63,23 +66,25 @@ const NavBar = () => {
           onClick={() => setIsOpen(!isOpen)}
         />
 
-        <Link onClick={() => {scrollTo(0,0); setIsOpen(false)}} to="/">Home</Link>
-        <Link onClick={() => {scrollTo(0,0); setIsOpen(false)}} to="/movies">Movies</Link>
+        <Link onClick={() => {scrollTo(0,0); setIsOpen(false)}} to="/">{t('nav.home')}</Link>
+        <Link onClick={() => {scrollTo(0,0); setIsOpen(false)}} to="/movies">{t('nav.movies')}</Link>
         {/* <Link onClick={() => {scrollTo(0,0); setIsOpen(false)}} to="/">Theaters</Link> */}
-        <Link onClick={() => {scrollTo(0,0); setIsOpen(false)}} to="/">Releases</Link>
-        {favoriteMovies.length > 0 && <Link onClick={() => {scrollTo(0,0); setIsOpen(false)}} to="/favorite">Favorites</Link>}
+        <Link onClick={() => {scrollTo(0,0); setIsOpen(false)}} to="/">{t('nav.releases')}</Link>
+        {favoriteMovies.length > 0 && <Link onClick={() => {scrollTo(0,0); setIsOpen(false)}} to="/favorite">{t('nav.favorites')}</Link>}
       </div>
 
       {/* Right Side */}
       <div className="flex items-center gap-4 relative">
         <SearchIcon className="max-md:hidden w-6 h-6 cursor-pointer" />
 
+        <LanguageSelector />
+
         {!isLoggedIn ? (
           <button
             onClick={redirectToLogin}
             className="px-4 py-1 sm:px-7 sm:py-2 bg-[var(--color-primary)] hover:bg-[var(--color-primary-dull)] transition rounded-full font-medium cursor-pointer"
           >
-            Login
+            {t('nav.login')}
           </button>
         ) : (
           <div className="relative" ref={dropdownRef}>
@@ -87,7 +92,7 @@ const NavBar = () => {
               onClick={() => setProfileOpen(!profileOpen)}
               className="px-4 py-1 bg-gray-800 text-white rounded-full font-medium hover:bg-gray-700 flex items-center gap-2"
             >
-              Hi, 
+              {t('nav.hi')} 
               <span className="font-normal text-sm">{userName}</span>
             </button>
 
@@ -97,13 +102,13 @@ const NavBar = () => {
                   onClick={() => navigate("/my-bookings")}
                   className="block w-full text-left px-4 py-2 hover:bg-gray-100"
                 >
-                  My Bookings
+                  {t('nav.myBookings')}
                 </button>
                 <button
                   onClick={handleLogout}
                   className="block w-full text-left px-4 py-2 hover:bg-gray-100 text-red-500"
                 >
-                  Logout
+                  {t('nav.logout')}
                 </button>
               </div>
             )}

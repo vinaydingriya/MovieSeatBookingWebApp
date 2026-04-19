@@ -1,0 +1,115 @@
+{
+  "nav": {
+    "home": "Home",
+    "movies": "Movies",
+    "releases": "Releases",
+    "favorites": "Favorites",
+    "login": "Login",
+    "logout": "Logout",
+    "myBookings": "My Bookings",
+    "hi": "Hi,"
+  },
+  "hero": {
+    "exploreMovies": "Explore Movies"
+  },
+  "featured": {
+    "nowShowing": "Now Showing",
+    "viewAll": "View All",
+    "showMore": "Show more"
+  },
+  "trailers": {
+    "title": "Trailers"
+  },
+  "movieCard": {
+    "buyTickets": "Buy Tickets"
+  },
+  "footer": {
+    "description": "Your ultimate destination for booking movie tickets online. Browse the latest movies, pick your favorite seats, and enjoy a seamless cinema experience.",
+    "company": "Company",
+    "home": "Home",
+    "aboutUs": "About us",
+    "contactUs": "Contact us",
+    "privacyPolicy": "Privacy policy",
+    "getInTouch": "Get in touch",
+    "copyright": "Copyright {year} © MovieHouse. All Rights Reserved."
+  },
+  "dateSelect": {
+    "bookNow": "Book Now",
+    "selectDate": "Please select a date"
+  },
+  "login": {
+    "title": "Login",
+    "email": "Your Email",
+    "password": "Password",
+    "rememberMe": "Remember Me",
+    "forgotPassword": "Forgot Password?",
+    "loggingIn": "Logging in...",
+    "newHere": "New Here?",
+    "createAccount": "Create an Account",
+    "loginFailed": "Login failed"
+  },
+  "register": {
+    "title": "Sign Up",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "signingUp": "Signing up...",
+    "signUp": "Sign Up",
+    "alreadyHaveAccount": "Already have an account?",
+    "login": "Login",
+    "signupFailed": "Signup failed"
+  },
+  "adminLogin": {
+    "title": "Admin Login",
+    "adminEmail": "Admin Email",
+    "password": "Password",
+    "loggingIn": "Logging in...",
+    "adminLoginBtn": "Admin Login",
+    "backToUserLogin": "Back to User Login",
+    "loginFailed": "Login failed"
+  },
+  "movieDetails": {
+    "language": "ENGLISH",
+    "userRating": "User Rating",
+    "watchTrailer": "Watch Trailer",
+    "buyTickets": "Buy Tickets",
+    "loginToFavorite": "Please login to proceed"
+  },
+  "seatLayout": {
+    "availableTimings": "Available Timings",
+    "selectSeat": "Select your seat",
+    "screenSide": "SCREEN SIDE",
+    "proceedToCheckout": "Proceed to Checkout",
+    "selectTimeFirst": "Please select time first",
+    "maxSeats": "You can only select 5 seats",
+    "seatBooked": "This seat is already booked",
+    "loginToProceed": "Please login to proceed",
+    "selectTimeAndSeats": "Please select a time and seats",
+    "bookingFailed": "Booking failed",
+    "bookingError": "Booking error"
+  },
+  "myBookings": {
+    "title": "MY Bookings",
+    "booked": "Booked!",
+    "payNow": "Pay Now",
+    "totalTickets": "Total Tickets:",
+    "seatNumber": "Seat Number:",
+    "untitled": "Untitled",
+    "notAvailable": "N/A",
+    "confirmFailed": "Could not confirm payment",
+    "paymentUnavailable": "Payment link not available. Please try booking again."
+  },
+  "movies": {
+    "nowShowing": "Now Showing",
+    "noMovies": "No movies available"
+  },
+  "favorites": {
+    "title": "Your Favorite Movies",
+    "noMovies": "No movies available"
+  },
+  "languageSelector": {
+    "english": "English",
+    "hindi": "हिन्दी",
+    "spanish": "Español"
+  }
+}

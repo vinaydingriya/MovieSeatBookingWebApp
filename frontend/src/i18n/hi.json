@@ -1,0 +1,115 @@
+{
+  "nav": {
+    "home": "होम",
+    "movies": "फ़िल्में",
+    "releases": "रिलीज़",
+    "favorites": "पसंदीदा",
+    "login": "लॉग इन",
+    "logout": "लॉग आउट",
+    "myBookings": "मेरी बुकिंग",
+    "hi": "नमस्ते,"
+  },
+  "hero": {
+    "exploreMovies": "फ़िल्में देखें"
+  },
+  "featured": {
+    "nowShowing": "अभी दिखाया जा रहा है",
+    "viewAll": "सभी देखें",
+    "showMore": "और देखें"
+  },
+  "trailers": {
+    "title": "ट्रेलर"
+  },
+  "movieCard": {
+    "buyTickets": "टिकट खरीदें"
+  },
+  "footer": {
+    "description": "ऑनलाइन मूवी टिकट बुक करने के लिए आपका अंतिम गंतव्य। नवीनतम फिल्में ब्राउज़ करें, अपनी पसंदीदा सीटें चुनें, और एक शानदार सिनेमा अनुभव का आनंद लें।",
+    "company": "कंपनी",
+    "home": "होम",
+    "aboutUs": "हमारे बारे में",
+    "contactUs": "संपर्क करें",
+    "privacyPolicy": "गोपनीयता नीति",
+    "getInTouch": "संपर्क में रहें",
+    "copyright": "कॉपीराइट {year} © MovieHouse। सर्वाधिकार सुरक्षित।"
+  },
+  "dateSelect": {
+    "bookNow": "अभी बुक करें",
+    "selectDate": "कृपया एक तारीख चुनें"
+  },
+  "login": {
+    "title": "लॉग इन",
+    "email": "आपका ईमेल",
+    "password": "पासवर्ड",
+    "rememberMe": "मुझे याद रखें",
+    "forgotPassword": "पासवर्ड भूल गए?",
+    "loggingIn": "लॉग इन हो रहा है...",
+    "newHere": "नए हैं?",
+    "createAccount": "खाता बनाएं",
+    "loginFailed": "लॉग इन विफल"
+  },
+  "register": {
+    "title": "साइन अप",
+    "name": "नाम",
+    "email": "ईमेल",
+    "password": "पासवर्ड",
+    "signingUp": "साइन अप हो रहा है...",
+    "signUp": "साइन अप",
+    "alreadyHaveAccount": "पहले से खाता है?",
+    "login": "लॉग इन",
+    "signupFailed": "साइन अप विफल"
+  },
+  "adminLogin": {
+    "title": "एडमिन लॉग इन",
+    "adminEmail": "एडमिन ईमेल",
+    "password": "पासवर्ड",
+    "loggingIn": "लॉग इन हो रहा है...",
+    "adminLoginBtn": "एडमिन लॉग इन",
+    "backToUserLogin": "यूज़र लॉगिन पर वापस",
+    "loginFailed": "लॉग इन विफल"
+  },
+  "movieDetails": {
+    "language": "अंग्रेज़ी",
+    "userRating": "उपयोगकर्ता रेटिंग",
+    "watchTrailer": "ट्रेलर देखें",
+    "buyTickets": "टिकट खरीदें",
+    "loginToFavorite": "कृपया आगे बढ़ने के लिए लॉग इन करें"
+  },
+  "seatLayout": {
+    "availableTimings": "उपलब्ध समय",
+    "selectSeat": "अपनी सीट चुनें",
+    "screenSide": "स्क्रीन की ओर",
+    "proceedToCheckout": "चेकआउट पर जाएं",
+    "selectTimeFirst": "कृपया पहले समय चुनें",
+    "maxSeats": "आप केवल 5 सीटें चुन सकते हैं",
+    "seatBooked": "यह सीट पहले से बुक है",
+    "loginToProceed": "कृपया आगे बढ़ने के लिए लॉग इन करें",
+    "selectTimeAndSeats": "कृपया समय और सीटें चुनें",
+    "bookingFailed": "बुकिंग विफल",
+    "bookingError": "बुकिंग त्रुटि"
+  },
+  "myBookings": {
+    "title": "मेरी बुकिंग",
+    "booked": "बुक हो गया!",
+    "payNow": "अभी भुगतान करें",
+    "totalTickets": "कुल टिकट:",
+    "seatNumber": "सीट नंबर:",
+    "untitled": "शीर्षकहीन",
+    "notAvailable": "उपलब्ध नहीं",
+    "confirmFailed": "भुगतान की पुष्टि नहीं हो सकी",
+    "paymentUnavailable": "भुगतान लिंक उपलब्ध नहीं है। कृपया पुनः बुकिंग करें।"
+  },
+  "movies": {
+    "nowShowing": "अभी दिखाया जा रहा है",
+    "noMovies": "कोई फिल्म उपलब्ध नहीं है"
+  },
+  "favorites": {
+    "title": "आपकी पसंदीदा फ़िल्में",
+    "noMovies": "कोई फिल्म उपलब्ध नहीं है"
+  },
+  "languageSelector": {
+    "english": "English",
+    "hindi": "हिन्दी",
+    "spanish": "Español"
+  }
+}

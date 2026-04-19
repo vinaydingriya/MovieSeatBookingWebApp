@@ -2,10 +2,12 @@ import React from 'react'
 import { assets } from '../assets/assets'
 import { ArrowRight, CalendarIcon, ClockIcon } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
+import useTranslation from '../hooks/useTranslation'
 
 const HeroSection = () => {
 
   const navigate = useNavigate()
+  const { t } = useTranslation()
   return (
     <div className='flex flex-col items-start justify-center gap-4 px-6 md:px-16 lg:px-36 bg-[url("/backgroundImage.png")] bg-cover bg-center h-screen'>
         <img src={assets.marvelLogo} alt='' className='max-h-11 lg:h-11 mt-20'/>
@@ -22,7 +24,7 @@ const HeroSection = () => {
             </div>
         </div>
         <button onClick={()=> navigate('/movies')} className='flex items-center gap-1 px-6 py-3 text-sm bg-[var(--color-primary)] hover:bg-[var(--color-primary-dull)] transition rounded-full font-medium cursor-pointer'>
-          Explore Movies
+          {t('hero.exploreMovies')}
           <ArrowRight className='w-5 h-5'/>
         </button>
     </div>

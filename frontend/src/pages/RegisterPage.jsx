@@ -2,9 +2,11 @@ import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import BlurCircle from '../components/BlurCircle'
+import useTranslation from '../hooks/useTranslation'
 
 const RegisterPage = () => {
   const navigate = useNavigate()
+  const { t } = useTranslation()
   const [form, setForm] = useState({ name: '', email: '', password: '' })
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
@@ -28,7 +30,7 @@ const RegisterPage = () => {
       // Redirect to login after successful signup
       navigate('/auth/login')
     } catch (err) {
-      setError(err.response?.data?.error || 'Signup failed')
+      setError(err.response?.data?.error || t('register.signupFailed'))
     } finally {
       setLoading(false)
     }
@@ -41,7 +43,7 @@ const RegisterPage = () => {
     >
       <BlurCircle top='0' right='-80px'/>
       <div className='bg-slate-800 border border-slate-400 rounded-md p-8 shadow-lg backdrop-filter backdrop-blur-sm bg-slate-800/30 relative'>
-        <h1 className='text-4xl font-bold text-center mb-6'>Sign Up</h1>
+        <h1 className='text-4xl font-bold text-center mb-6'>{t('register.title')}</h1>
 
         <form onSubmit={handleSubmit}>
           <div className='relative my-5'>
@@ -54,7 +56,7 @@ const RegisterPage = () => {
               placeholder=' '
               required
             />
-            <label htmlFor='name' className='absolute text-sm text-white duration-300 transform -translate-y-6 scale-75 top-1 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6'>Name</label>
+            <label htmlFor='name' className='absolute text-sm text-white duration-300 transform -translate-y-6 scale-75 top-1 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6'>{t('register.name')}</label>
           </div>
 
           <div className='relative my-5'>
@@ -67,7 +69,7 @@ const RegisterPage = () => {
               placeholder=' '
               required
             />
-            <label htmlFor='email' className='absolute text-sm text-white duration-300 transform -translate-y-6 scale-75 top-1 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6'>Email</label>
+            <label htmlFor='email' className='absolute text-sm text-white duration-300 transform -translate-y-6 scale-75 top-1 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6'>{t('register.email')}</label>
           </div>
 
           <div className='relative my-5'>
@@ -80,7 +82,7 @@ const RegisterPage = () => {
               placeholder=' '
               required
             />
-            <label htmlFor='password' className='absolute text-sm text-white duration-300 transform -translate-y-6 scale-75 top-1 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6'>Password</label>
+            <label htmlFor='password' className='absolute text-sm text-white duration-300 transform -translate-y-6 scale-75 top-1 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6'>{t('register.password')}</label>
           </div>
 
           {error && <p className='text-red-500 text-sm'>{error}</p>}
@@ -90,12 +92,12 @@ const RegisterPage = () => {
             type='submit'
             disabled={loading}
           >
-            {loading ? 'Signing up...' : 'Sign Up'}
+            {loading ? t('register.signingUp') : t('register.signUp')}
           </button>
 
           <div>
             <span className='m-4'>
-              Already have an account? <Link className='text-blue-500' to='/auth/login'>Login</Link>
+              {t('register.alreadyHaveAccount')} <Link className='text-blue-500' to='/auth/login'>{t('register.login')}</Link>
             </span>
           </div>
         </form>
@@ -106,50 +108,3 @@ const RegisterPage = () => {
 }
 
 export default RegisterPage
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

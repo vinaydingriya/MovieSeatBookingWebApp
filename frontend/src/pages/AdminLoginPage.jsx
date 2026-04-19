@@ -2,10 +2,12 @@ import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import BlurCircle from '../components/BlurCircle'
 import { useAppContext } from '../context/useAppContext'
+import useTranslation from '../hooks/useTranslation'
 
 const AdminLoginPage = () => {
   const navigate = useNavigate()
   const { loginAdmin, loading } = useAppContext()
+  const { t } = useTranslation()
   const [form, setForm] = useState({ email: '', password: '' })
   const [error, setError] = useState('')
 
@@ -24,7 +26,7 @@ const AdminLoginPage = () => {
       // Redirect to admin dashboard
       navigate('/admin')
     } catch (err) {
-      setError(err.response?.data?.error || 'Login failed')
+      setError(err.response?.data?.error || t('adminLogin.loginFailed'))
     }
   }
 
@@ -35,7 +37,7 @@ const AdminLoginPage = () => {
     >
       <BlurCircle top='0' right='-80px' />
       <div className='bg-slate-800 border border-slate-400 rounded-md p-8 shadow-lg backdrop-filter backdrop-blur-sm bg-slate-800/30 relative'>
-        <h1 className='text-4xl font-bold text-center mb-6'>Admin Login</h1>
+        <h1 className='text-4xl font-bold text-center mb-6'>{t('adminLogin.title')}</h1>
         
         <form onSubmit={handleSubmit}>
           <div className='relative my-5'>
@@ -57,7 +59,7 @@ const AdminLoginPage = () => {
               peer-focus:left-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 
               peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6'
             >
-              Admin Email
+              {t('adminLogin.adminEmail')}
             </label>
           </div>
 
@@ -80,7 +82,7 @@ const AdminLoginPage = () => {
               peer-focus:left-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 
               peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6'
             >
-              Password
+              {t('adminLogin.password')}
             </label>
           </div>
 
@@ -92,12 +94,12 @@ const AdminLoginPage = () => {
             type='submit'
             disabled={loading}
           >
-            {loading ? 'Logging in...' : 'Admin Login'}
+            {loading ? t('adminLogin.loggingIn') : t('adminLogin.adminLoginBtn')}
           </button>
 
           <div>
             <span className='m-4'>
-              <Link className='text-blue-500' to='/auth/login'>Back to User Login</Link>
+              <Link className='text-blue-500' to='/auth/login'>{t('adminLogin.backToUserLogin')}</Link>
             </span>
           </div>
         </form>

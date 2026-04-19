@@ -1,0 +1,115 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "movies": "Películas",
+    "releases": "Estrenos",
+    "favorites": "Favoritos",
+    "login": "Iniciar sesión",
+    "logout": "Cerrar sesión",
+    "myBookings": "Mis reservas",
+    "hi": "Hola,"
+  },
+  "hero": {
+    "exploreMovies": "Explorar películas"
+  },
+  "featured": {
+    "nowShowing": "En cartelera",
+    "viewAll": "Ver todo",
+    "showMore": "Ver más"
+  },
+  "trailers": {
+    "title": "Tráilers"
+  },
+  "movieCard": {
+    "buyTickets": "Comprar entradas"
+  },
+  "footer": {
+    "description": "Tu destino definitivo para reservar entradas de cine en línea. Explora las últimas películas, elige tus asientos favoritos y disfruta de una experiencia cinematográfica inigualable.",
+    "company": "Empresa",
+    "home": "Inicio",
+    "aboutUs": "Sobre nosotros",
+    "contactUs": "Contáctenos",
+    "privacyPolicy": "Política de privacidad",
+    "getInTouch": "Ponerse en contacto",
+    "copyright": "Derechos de autor {year} © MovieHouse. Todos los derechos reservados."
+  },
+  "dateSelect": {
+    "bookNow": "Reservar ahora",
+    "selectDate": "Por favor, selecciona una fecha"
+  },
+  "login": {
+    "title": "Iniciar sesión",
+    "email": "Tu correo electrónico",
+    "password": "Contraseña",
+    "rememberMe": "Recuérdame",
+    "forgotPassword": "¿Olvidaste tu contraseña?",
+    "loggingIn": "Iniciando sesión...",
+    "newHere": "¿Eres nuevo?",
+    "createAccount": "Crear una cuenta",
+    "loginFailed": "Error de inicio de sesión"
+  },
+  "register": {
+    "title": "Registrarse",
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "signingUp": "Registrando...",
+    "signUp": "Registrarse",
+    "alreadyHaveAccount": "¿Ya tienes una cuenta?",
+    "login": "Iniciar sesión",
+    "signupFailed": "Error de registro"
+  },
+  "adminLogin": {
+    "title": "Acceso de administrador",
+    "adminEmail": "Correo del administrador",
+    "password": "Contraseña",
+    "loggingIn": "Iniciando sesión...",
+    "adminLoginBtn": "Acceso de administrador",
+    "backToUserLogin": "Volver al acceso de usuario",
+    "loginFailed": "Error de inicio de sesión"
+  },
+  "movieDetails": {
+    "language": "INGLÉS",
+    "userRating": "Calificación",
+    "watchTrailer": "Ver tráiler",
+    "buyTickets": "Comprar entradas",
+    "loginToFavorite": "Por favor, inicia sesión para continuar"
+  },
+  "seatLayout": {
+    "availableTimings": "Horarios disponibles",
+    "selectSeat": "Selecciona tu asiento",
+    "screenSide": "LADO DE LA PANTALLA",
+    "proceedToCheckout": "Proceder al pago",
+    "selectTimeFirst": "Primero selecciona un horario",
+    "maxSeats": "Solo puedes seleccionar 5 asientos",
+    "seatBooked": "Este asiento ya está reservado",
+    "loginToProceed": "Por favor, inicia sesión para continuar",
+    "selectTimeAndSeats": "Selecciona un horario y asientos",
+    "bookingFailed": "Reserva fallida",
+    "bookingError": "Error de reserva"
+  },
+  "myBookings": {
+    "title": "Mis reservas",
+    "booked": "¡Reservado!",
+    "payNow": "Pagar ahora",
+    "totalTickets": "Total de entradas:",
+    "seatNumber": "Número de asiento:",
+    "untitled": "Sin título",
+    "notAvailable": "N/D",
+    "confirmFailed": "No se pudo confirmar el pago",
+    "paymentUnavailable": "Enlace de pago no disponible. Intenta reservar de nuevo."
+  },
+  "movies": {
+    "nowShowing": "En cartelera",
+    "noMovies": "No hay películas disponibles"
+  },
+  "favorites": {
+    "title": "Tus películas favoritas",
+    "noMovies": "No hay películas disponibles"
+  },
+  "languageSelector": {
+    "english": "English",
+    "hindi": "हिन्दी",
+    "spanish": "Español"
+  }
+}

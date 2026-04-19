@@ -2,10 +2,12 @@ import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import BlurCircle from '../components/BlurCircle'
 import { useAppContext } from '../context/useAppContext'
+import useTranslation from '../hooks/useTranslation'
 
 const LoginPage = () => {
   const navigate = useNavigate()
   const { loginUser, loading } = useAppContext()
+  const { t } = useTranslation()
   const [form, setForm] = useState({ email: '', password: '' })
   const [error, setError] = useState('')
 
@@ -24,7 +26,7 @@ const LoginPage = () => {
       // Redirect to homepage on successful login
       navigate('/')
     } catch (err) {
-      setError(err.response?.data?.error || 'Login failed')
+      setError(err.response?.data?.error || t('login.loginFailed'))
     }
   }
 
@@ -35,7 +37,7 @@ const LoginPage = () => {
     >
       <BlurCircle top='0' right='-80px' />
       <div className='bg-slate-800 border border-slate-400 rounded-md p-8 shadow-lg backdrop-filter backdrop-blur-sm bg-slate-800/30 relative'>
-        <h1 className='text-4xl font-bold text-center mb-6'>Login</h1>
+        <h1 className='text-4xl font-bold text-center mb-6'>{t('login.title')}</h1>
         
         <form onSubmit={handleSubmit}>
           <div className='relative my-5'>
@@ -57,7 +59,7 @@ const LoginPage = () => {
               peer-focus:left-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 
               peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6'
             >
-              Your Email
+              {t('login.email')}
             </label>
           </div>
 
@@ -80,7 +82,7 @@ const LoginPage = () => {
               peer-focus:left-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 
               peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6'
             >
-              Password
+              {t('login.password')}
             </label>
           </div>
 
@@ -89,9 +91,9 @@ const LoginPage = () => {
           <div className='flex justify-between items-center'>
             <div className='flex gap-2 items-center'>
               <input type='checkbox' id='remember' />
-              <label htmlFor='remember'>Remember Me</label>
+              <label htmlFor='remember'>{t('login.rememberMe')}</label>
             </div>
-            <Link to='' className='text-blue-500'>Forgot Password?</Link>
+            <Link to='' className='text-blue-500'>{t('login.forgotPassword')}</Link>
           </div>
 
           <button
@@ -100,12 +102,12 @@ const LoginPage = () => {
             type='submit'
             disabled={loading}
           >
-            {loading ? 'Logging in...' : 'Login'}
+            {loading ? t('login.loggingIn') : t('login.title')}
           </button>
 
           <div>
             <span className='m-4'>
-              New Here? <Link className='text-blue-500' to='/register'>Create an Account</Link>
+              {t('login.newHere')} <Link className='text-blue-500' to='/register'>{t('login.createAccount')}</Link>
             </span>
           </div>
         </form>
@@ -116,48 +118,3 @@ const LoginPage = () => {
 }
 
 export default LoginPage
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

@@ -3,16 +3,18 @@ import BlurCircle from './BlurCircle'
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react'
 import toast from 'react-hot-toast';
 import { useNavigate } from 'react-router-dom';
+import useTranslation from '../hooks/useTranslation';
 
 const DateSelect = ({dateTime, id}) => {
 
     const navigate = useNavigate();
+    const { t } = useTranslation();
 
     const [selected, setSelected] = useState(null);
 
     const onBookHandler = ()=>{
         if (!selected) {
-            return toast('Please select a date')
+            return toast(t('dateSelect.selectDate'))
         }
         navigate(`/movies/${id}/${selected}`)
         scrollTo(0,0)
@@ -36,7 +38,7 @@ const DateSelect = ({dateTime, id}) => {
                 </span>
                 <ChevronRightIcon width={28}/>
             </div>
-            <button onClick={onBookHandler} className='bg-[var(--color-primary)]  text-white px-8 py-2 mt-6 rounded hover:bg-[var(--color-primary/90)] transition-all cursor-pointer'>Book Now</button>
+            <button onClick={onBookHandler} className='bg-[var(--color-primary)]  text-white px-8 py-2 mt-6 rounded hover:bg-[var(--color-primary/90)] transition-all cursor-pointer'>{t('dateSelect.bookNow')}</button>
         </div>
     </div>
   )

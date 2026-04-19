@@ -7,6 +7,7 @@ import BlurCircle from '../components/BlurCircle'
 import toast from 'react-hot-toast'
 import { useAppContext } from '../context/useAppContext'
 import { assets } from '../assets/assets'
+import useTranslation from '../hooks/useTranslation'
 
 const SeatLayout = () => {
 
@@ -19,8 +20,9 @@ const SeatLayout = () => {
   const [occupiedSeats, setOccupiedSeats] = useState([])
 
   const {axios, getToken, user} = useAppContext()
+  const { t } = useTranslation()
 
-  const getShow = async () =>{
+  const getShow = async ()=>{
     try {
       const { data } = await axios.get(`/api/show/${id}`)
       if(data.success){
@@ -33,14 +35,14 @@ const SeatLayout = () => {
 
   const handleSeatClick = (seatId) =>{
     if(!selectedTime) {
-      return toast("Please select time first")
+      return toast(t('seatLayout.selectTimeFirst'))
     }
     if(!selectedSeats.includes(seatId) && selectedSeats.length > 4){
-      return toast("You can only select 5 seats")
+      return toast(t('seatLayout.maxSeats'))
 
     }
     if(occupiedSeats.includes(seatId)){
-      return toast('This seat is already booked')
+      return toast(t('seatLayout.seatBooked'))
     }
     setSelectedSeats(prev => prev.includes(seatId) ? prev.filter(seat => seat !== seatId) : [...prev, seatId])
   }
@@ -73,12 +75,12 @@ const SeatLayout = () => {
 
   const bookTickets = async ()=> {
     try {
-      if (!user) return toast.error('Please login to proceed')
+      if (!user) return toast.error(t('seatLayout.loginToProceed'))
 
-      if (!selectedTime || !selectedSeats.length) return toast.error('Please select a time and seats')
+      if (!selectedTime || !selectedSeats.length) return toast.error(t('seatLayout.selectTimeAndSeats'))
 
       const token = localStorage.getItem('token') || getToken()
-      if (!token) return toast.error('Please login to proceed')
+      if (!token) return toast.error(t('seatLayout.loginToProceed'))
 
       const { data } = await axios.post('/api/booking/create', { showId: selectedTime.showId, selectedSeats }, {
         headers: { Authorization: `Bearer ${token}` }
@@ -87,10 +89,10 @@ const SeatLayout = () => {
       if (data?.success) {
         window.location.href = data.url;
       } else {
-        toast.error(data?.message || 'Booking failed')
+        toast.error(data?.message || t('seatLayout.bookingFailed'))
       }
     } catch (error) {
-      toast.error(error?.message || 'Booking error')
+      toast.error(error?.message || t('seatLayout.bookingError'))
     }
   }
 
@@ -118,7 +120,7 @@ const SeatLayout = () => {
     <div className='flex flex-col md:flex-row px-6 md:px-16 lg:px-40 py-30 md:pt-50'>
       {/* {Available timings} */}
       <div className='w-60 bg-[var(--color-primary)]/10 border border-[var(--color-primary)]/20 rounded-lg py-10 h-max md:sticky md:top-30'>
-        <p className='text-lg font-semibold px-6'>Available Timings</p>
+        <p className='text-lg font-semibold px-6'>{t('seatLayout.availableTimings')}</p>
         <div className='mt-5 space-y-1'>
           {(show?.dateTime?.[date] || []).map((item)=>(
             <div key={String(item.time)} onClick={()=> setSelectedTime(item)} className={`flex items-center gap-2 px-6 py-2 w-max rounded-r-md cursor-pointer transition ${selectedTime?.time === item.time ? "bg-[var(--color-primary)] text-white" : "hover:bg-[var(--color-primary)]/20"}`}>
@@ -132,9 +134,9 @@ const SeatLayout = () => {
       <div className='relative flex-1 flex flex-col items-center max-md:mt-16'>
         <BlurCircle top='-100px' left='-100px'/>
         <BlurCircle bottom='0' right='0'/>
-        <h1 className='text-2xl font-semibold mb-4'>Select your seat</h1>
+        <h1 className='text-2xl font-semibold mb-4'>{t('seatLayout.selectSeat')}</h1>
         <img src={assets.screenImage} alt='screen' className='w-full max-w-md mb-2'/>
-        <p className='text-gray-400 text-sm mb-6'>SCREEN SIDE</p>
+        <p className='text-gray-400 text-sm mb-6'>{t('seatLayout.screenSide')}</p>
 
         <div className='flex flex-col items-center mt-10 text-xs text-gray-300'>
           <div className='grid grid-cols-2 md:grid-cols-1 gap-8 md:gap-2 mb-6'>
@@ -150,7 +152,7 @@ const SeatLayout = () => {
         </div>
         
         <button onClick={bookTickets} className='flex items-center gap-1 mt-20 px-10 py-3 text-sm bg-[var(--color-primary)] hover:bg-[var(--color-primary)]-dull transition rounded-full font-medium cursor-pointer active:scale-95'>
-          Proceed to Checkout
+          {t('seatLayout.proceedToCheckout')}
           <ArrowRightIcon strokeWidth={3} className='w-4 h-4'/>
         </button>
 

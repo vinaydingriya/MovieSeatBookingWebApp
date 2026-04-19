@@ -3,10 +3,12 @@ import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import timeFormat from '../lib/timeFormat'
 import { useAppContext } from '../context/useAppContext'
+import useTranslation from '../hooks/useTranslation'
 
 const MovieCard = ({movie}) => {
     const navigate = useNavigate()
     const { image_base_url } = useAppContext()
+    const { t } = useTranslation()
   return (
     <div className='flex flex-col justify-between p-3 bg-gray-800 rounded-2xl hover:-translate-y-1 transition duration-300 w-66'>
 
@@ -19,7 +21,7 @@ const MovieCard = ({movie}) => {
         </p>
 
         <div className='flex items-center justify-between mt-4 pb-3'>
-            <button onClick={()=> {navigate(`/movies/${movie._id}`); scrollTo(0,0)}} className='px-4 py-2 text-xs bg-[var(--color-primary)] hover:bg-[var(--color-primary-dull)] transition rounded-full font-medium cursor-pointer'>Buy Tickets</button>
+            <button onClick={()=> {navigate(`/movies/${movie._id}`); scrollTo(0,0)}} className='px-4 py-2 text-xs bg-[var(--color-primary)] hover:bg-[var(--color-primary-dull)] transition rounded-full font-medium cursor-pointer'>{t('movieCard.buyTickets')}</button>
             <p className='flex items-center gap-1 text-sm text-gray-400 mt-1 pr-1'>
                 <StarIcon className='w-4 h-4 text-[var(--color-primary)] fill-[var(--color-primary)]'/>
                 {movie.vote_average.toFixed(1)}

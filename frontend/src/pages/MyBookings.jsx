@@ -5,9 +5,11 @@ import timeFormat from '../lib/timeFormat'
 import { dateFormat } from '../lib/dateFormat'
 import { useAppContext } from '../context/useAppContext'
 import toast from 'react-hot-toast'
+import useTranslation from '../hooks/useTranslation'
 
 const MyBookings = () => {
   const currency = import.meta.env.VITE_CURRENCY
+  const { t } = useTranslation()
 
   const { axios, getToken, user, image_base_url } = useAppContext();
 
@@ -51,7 +53,7 @@ const MyBookings = () => {
         await getMyBookings()
       } catch (err) {
         console.error('Confirm payment failed', err)
-        toast.error('Could not confirm payment')
+        toast.error(t('myBookings.confirmFailed'))
       }
     }
 
@@ -63,7 +65,7 @@ const MyBookings = () => {
     if (paymentLink) {
       window.location.href = paymentLink
     } else {
-      toast.error('Payment link not available. Please try booking again.')
+      toast.error(t('myBookings.paymentUnavailable'))
     }
   }
 
@@ -83,12 +85,12 @@ const MyBookings = () => {
       <div>
         <BlurCircle bottom='0px' left='600px' />
       </div>
-      <h1 className='text-lg font-semibold mb-4'>MY Bookings</h1>
+      <h1 className='text-lg font-semibold mb-4'>{t('myBookings.title')}</h1>
 
       {bookings.map((item, index) => {
-        const movieTitle = item?.show?.movie?.title || 'Untitled'
+        const movieTitle = item?.show?.movie?.title || t('myBookings.untitled')
         const moviePoster = (image_base_url || '') + (item?.show?.movie?.poster_path || '')
-        const runtime = item?.show?.movie?.runtime ? timeFormat(item.show.movie.runtime) : 'N/A'
+        const runtime = item?.show?.movie?.runtime ? timeFormat(item.show.movie.runtime) : t('myBookings.notAvailable')
         const showTime = dateFormat(item?.show?.showDateTime)
         const seats = Array.isArray(item?.bookedSeats) ? item.bookedSeats : []
         const amount = item?.amount ?? '-'
@@ -110,19 +112,19 @@ const MyBookings = () => {
               <div className='flex items-center gap-4'>
                 <p className='text-2xl font-semibold mb-3'>{currency}{amount}</p>
                   {isPaid ? (
-                    <span className='bg-green-600/80 text-white px-4 py-1.5 mb-3 text-sm rounded-full font-semibold'>Booked!</span>
+                    <span className='bg-green-600/80 text-white px-4 py-1.5 mb-3 text-sm rounded-full font-semibold'>{t('myBookings.booked')}</span>
                   ) : (
                     <button
                       onClick={() => handlePayNow(paymentLink)}
                       className='bg-[var(--color-primary)] px-4 py-1.5 mb-3 text-sm rounded-full font-medium cursor-pointer'
                     >
-                      Pay Now
+                      {t('myBookings.payNow')}
                     </button>
                   )}
               </div>
               <div className='text-sm'>
-                <p><span className='text-gray-400'>Total Tickets:</span> {seats.length}</p>
-                <p><span className='text-gray-400'>Seat Number:</span> {seats.join(", ")}</p>
+                <p><span className='text-gray-400'>{t('myBookings.totalTickets')}</span> {seats.length}</p>
+                <p><span className='text-gray-400'>{t('myBookings.seatNumber')}</span> {seats.join(", ")}</p>
               </div>
             </div>
           </div>
